@@ -385,6 +385,39 @@ int subArrSum(int arr[], int n, int k) {
 
 }
 
+
+// 3069. Distribute Elements (Leetcode)
+vector<int> resultArray(vector<int>& nums) {
+    vector<int> arr1 = {};
+    vector<int> arr2 = {};
+    vector<int> result = {};
+
+    arr1[0] = nums[0];
+    arr2[0] = nums[1];
+
+    for(int i = 2; i < nums.size(); i++) {
+        if(arr1[arr1.size() - 1] > arr2[arr2.size() - 1]) {
+            arr1.push_back(nums[i]);
+        } else {
+            arr2.push_back(nums[i]);
+        }
+    }
+
+
+    for(int i = 0; i < arr1.size(); i++) {
+        result.push_back(arr1[i]);
+    }
+
+    for(int i = 0; i < arr2.size(); i++) {
+        result.push_back(arr2[i]);
+    }
+
+
+    return result;
+
+}
+
+
 int main() {
     int arr[] = {1, 2, 0, 4, 4, 1, 0, 24, 0, 0, 24};
     int n = sizeof(arr) / sizeof(arr[0]);

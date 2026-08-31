@@ -175,6 +175,46 @@ vector<int> dupMiss(vector<int>& arr) {
     return op;
 }
 
+
+int binarySearch(vector<int> &arr, int target, int min, int max) {
+
+    if(min > max) {
+        return -1;
+    }
+
+    int mid = (min + max) / 2;
+
+    if(arr[mid] == target) {
+        return mid;
+    }
+
+    if(arr[mid] > target) {
+        return binarySearch(arr, target, min, mid - 1);
+    }
+
+    return binarySearch(arr, target, mid + 1, max);
+}
+
+
+int lowerBound(vector<int> &arr, int target, int min, int max) {
+
+    if(min > max) {
+        return -1;
+    }
+
+    int mid = (min + max) / 2;
+
+    if(arr[mid] > target) {
+        return mid;
+    }
+
+    if(arr[mid] > target) {
+        return binarySearch(arr, target, min, mid - 1);
+    }
+
+    return binarySearch(arr, target, mid + 1, max);
+}
+
 int main() {
     // cout << pascalsTriangle(5, 5, 3);
 
@@ -210,8 +250,22 @@ int main() {
     //     cout << endl;
     // }
 
-    vector<int> arr = {6, 2, 3, 4, 5, 6};
-    dupMiss(arr);
+    // vector<int> arr = {6, 2, 3, 4, 5, 6};
+    // dupMiss(arr);
+
+    // vector<int> arr = {5,3,2,1,4};
+    // int* count = mergeSort(arr, 0, 4);
+
+    // cout << count;
+    
+    // vector<int> arr = {1, 2, 3, 4, 5, 6,7 ,8, 9, 10};
+    // cout << binarySearch(arr, 2, 0, 9);
+    
+    // vector<int> arr = {1, 2, 3, 4, 5, 6,7 ,8, 9, 10};
+    // cout << binarySearch(arr, 4, 0, 9);
+
+
+
 
     return 0;
 }
