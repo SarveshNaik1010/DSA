@@ -23,6 +23,32 @@ int isPalindrome(string str, int i , int n) {
     return isPalindrome(str, i+1, n);
 }
 
+
+int calPoints(vector<string>& operations) {
+    int totalSum = 0;
+    for(int i = 0; i < operations.size(); i++) {
+        if(operations[i] != "+" && operations[i] != "D" && operations[i] != "C") {
+            totalSum = totalSum + stoi(operations[i]);
+            operations[i] = stoi(operations[i]);
+        }
+        else if(operations[i] == "+") {
+            operations[i] = stoi(operations[i - 1]) + stoi(operations[i - 2]);
+            totalSum = totalSum + stoi(operations[i]); 
+        }
+        else if(operations[i] == "D") {
+            operations[i] = stoi(operations[i - 1]) * 2;
+            totalSum = totalSum + stoi(operations[i]);
+        }
+        else if(operations[i] == "C") {
+            operations.pop_back();
+            operations.pop_back();
+        }
+    }
+    return totalSum;
+
+}
+
+
 int main() {
     {
     // STL
@@ -106,8 +132,16 @@ int main() {
     // int addition = sum(5);
     // cout << addition;
 
-    cout << isPalindrome("TENET", 0, 5) << endl;
-    cout << isPalindrome("1001", 0, 4);
+    // cout << isPalindrome("TENET", 0, 5) << endl;
+    // cout << isPalindrome("1001", 0, 4);
+
+    //    cout << backspaceCompare("ab##", "c#d#");
+
+
+    vector<string> operations = {"5","2","C","D","+"};
+    calPoints(operations);
+
+
 
     return 0;
 }

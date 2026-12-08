@@ -417,6 +417,23 @@ vector<int> resultArray(vector<int>& nums) {
 
 }
 
+void reverseArr(vector<int>& arr) {
+    int n = arr.size();
+    int i = 0, j = n - 1;
+    while(i < j) {
+        int temp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = temp;
+        i++;
+        j--;
+    }
+
+
+    for(int i: arr) {
+        cout << i << " ";
+    }
+}
+
 
 int main() {
     int arr[] = {1, 2, 0, 4, 4, 1, 0, 24, 0, 0, 24};
@@ -459,7 +476,10 @@ int main() {
 
     int larSumArr[] = {10, 5, 2, 7, 1, 9};
     size = sizeof(larSumArr) / sizeof(larSumArr[0]);
-    subArrSum(larSumArr, size, 15);
+    // subArrSum(larSumArr, size, 15);
+
+    vector<int> arr4 = {1, 2, 3, 4, 5};
+    // reverseArr(arr4);
 
 
     return 0;
